@@ -1,0 +1,21 @@
+{
+  "name": "liteblock",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "build": "tsc && vite build",
+    "test": "tsx src/engine/ruleValidator.test.ts && tsx src/rules/packValidator.test.ts && tsx src/rules/ruleDatabase.test.ts && tsx src/rules/packs/packRegistry.test.ts && tsx src/settings/settingsManager.test.ts && tsx src/rules/packDatabase.test.ts"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@types/chrome": "^0.2.7",
+    "@types/node": "^26.4.0",
+    "tsx": "^4.23.13",
+    "typescript": "^7.0.2",
+    "vite": "^8.2.2"
+  }
+}

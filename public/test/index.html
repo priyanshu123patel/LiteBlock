@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    />
+
+    <title>LiteBlock Network Test</title>
+</head>
+
+<body>
+
+    <h1>LiteBlock Network Test</h1>
+
+    <p>
+        This page tests LiteBlock's network blocking engine.
+    </p>
+
+
+    <!-- ===================================================== -->
+    <!-- DEVELOPMENT RULE TEST                                -->
+    <!-- ===================================================== -->
+
+    <h2>Development Rule Test</h2>
+
+    <p id="devTestResult">
+        ⏳ Waiting for test...
+    </p>
+
+
+    <script
+        src="./liteblock-dynamic-test-ad.js"
+        onload="window.devScriptLoaded = true"
+        onerror="window.devScriptBlocked = true"
+    ></script>
+
+
+    <script>
+
+        setTimeout(() => {
+
+            const result =
+                document.getElementById("devTestResult");
+
+
+            /*
+             * If the script successfully executed,
+             * the custom event will be dispatched.
+             */
+            if (window.devScriptExecuted === true) {
+
+                result.textContent =
+                    "❌ BLOCKING FAILED — test script loaded.";
+
+                result.style.color = "red";
+
+                return;
+            }
+
+
+            /*
+             * If the browser reports an error loading
+             * the script, the request was blocked.
+             */
+            if (window.devScriptBlocked === true) {
+
+                result.textContent =
+                    "✅ BLOCKING PASSED — test script was blocked.";
+
+                result.style.color = "green";
+
+                return;
+            }
+
+
+            /*
+             * If neither happened, the result is
+             * inconclusive.
+             */
+            result.textContent =
+                "⚠️ TEST INCONCLUSIVE — check the service worker console.";
+
+            result.style.color = "orange";
+
+        }, 1000);
+
+
+        /*
+         * The test script dispatches this event
+         * only when it actually executes.
+         */
+        window.addEventListener(
+            "liteblock-test-loaded",
+            () => {
+
+                window.devScriptExecuted = true;
+
+            }
+        );
+
+    </script>
+
+
+
+    <!-- ===================================================== -->
+    <!-- REAL AD DOMAIN TESTS                                 -->
+    <!-- ===================================================== -->
+
+    <h2>Real Ad Domain Tests</h2>
+
+    <p id="ad-result">
+        ⏳ Testing real ad-domain rules...
+    </p>
+
+
+    <!-- ===================================================== -->
+    <!-- VIDEO AD TEST                                        -->
+    <!-- ===================================================== -->
+
+    <script src="./liteblock-video-test-ad.js"></script>
+
+
+    <!-- ===================================================== -->
+    <!-- AD DOMAIN TESTS                                      -->
+    <!-- Rules: 1002 - 1004                                  -->
+    <!-- ===================================================== -->
+
+    <script
+        src="https://doubleclick.net/liteblock-test.js"
+    ></script>
+
+    <script
+        src="https://googlesyndication.com/liteblock-test.js"
+    ></script>
+
+    <script
+        src="https://googleadservices.com/liteblock-test.js"
+    ></script>
+
+
+    <!-- ===================================================== -->
+    <!-- TRACKER TESTS                                        -->
+    <!-- ===================================================== -->
+
+    <script
+        src="https://google-analytics.com/liteblock-tracker-test.js"
+    ></script>
+
+    <script
+        src="https://googletagmanager.com/liteblock-tracker-test.js"
+    ></script>
+
+    <script
+        src="https://hotjar.com/liteblock-tracker-test.js"
+    ></script>
+
+
+    <!-- ===================================================== -->
+    <!-- VIDEO AD DOMAIN TEST                                 -->
+    <!-- ===================================================== -->
+
+    <script
+        src="https://example.com/liteblock-video-ad-test"
+    ></script>
+
+
+    <!-- ===================================================== -->
+    <!-- TEST STATUS                                          -->
+    <!-- ===================================================== -->
+
+    <script>
+
+        setTimeout(() => {
+
+            const adResult =
+                document.getElementById("ad-result");
+
+            adResult.textContent =
+                "🔎 Check the LiteBlock Service Worker console for matched rules.";
+
+        }, 1000);
+
+    </script>
+
+</body>
+
+</html>

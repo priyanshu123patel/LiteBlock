@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#eef2ff">
+    <title>LiteBlock</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+
+    <main class="popup">
+
+        <header class="header">
+
+            <div class="header-title-row">
+                <div>
+                    <h1>🛡 LiteBlock</h1>
+                    <p>
+                        Lightweight network protection
+                    </p>
+                </div>
+
+                <button
+                    id="themeToggle"
+                    class="theme-toggle"
+                    type="button"
+                    aria-label="Switch theme"
+                    aria-pressed="false"
+                >
+                    <span class="theme-toggle-track" aria-hidden="true">
+                        <span class="theme-toggle-thumb">
+                            <img
+                                id="themeIcon"
+                                class="theme-icon"
+                                src="/icons/light_mode_24dp_FFFF55_FILL1_wght400_GRAD0_opsz24.png"
+                                alt=""
+                                aria-hidden="true"
+                            >
+                        </span>
+                    </span>
+                </button>
+            </div>
+
+        </header>
+
+        <section class="protection">
+
+            <div class="protection-info">
+
+                <strong class="protection-title">
+                    Protection
+                </strong>
+
+                <span id="protectionStatus" class="protection-status">
+                    Enable or disable LiteBlock
+                </span>
+
+            </div>
+
+            <label class="switch">
+                <input type="checkbox" id="protectionToggle">
+                <span class="slider"></span>
+            </label>
+
+        </section>
+
+        <section class="categories">
+
+            <!-- Ads -->
+            <div class="category">
+
+                <div class="category-info">
+
+                    <strong>Ads</strong>
+
+                    <span>
+                        Block advertisements
+                    </span>
+
+                </div>
+
+                <label class="switch">
+                    <input type="checkbox" id="adsToggle">
+                    <span class="slider"></span>
+                </label>
+
+            </div>
+
+            <!-- Trackers -->
+            <div class="category">
+
+                <div class="category-info">
+
+                    <strong>Trackers</strong>
+
+                    <span>
+                        Block tracking requests
+                    </span>
+
+                </div>
+
+                <label class="switch">
+                    <input type="checkbox" id="trackersToggle">
+                    <span class="slider"></span>
+                </label>
+
+            </div>
+
+            <!-- Video Ads -->
+            <div class="category">
+
+                <div class="category-info">
+
+                    <strong>Video Ads</strong>
+
+                    <span>
+                        Block video advertisements
+                    </span>
+
+                </div>
+
+                <label class="switch">
+                    <input type="checkbox" id="videoAdsToggle">
+                    <span class="slider"></span>
+                </label>
+
+            </div>
+
+        </section>
+
+        <section class="site-control">
+
+            <div class="site-control-header">
+                <strong>Current Site</strong>
+            </div>
+
+            <p id="currentSite" class="current-site">
+                Detecting site...
+            </p>
+
+            <button
+                id="allowSiteButton"
+                class="allow-site-button"
+                type="button"
+                title="Allow this site for keeping ads"
+            >
+                Allow this site
+            </button>
+
+            <button
+                id="removeSiteButton"
+                class="remove-site-button"
+                type="button"
+                title="Remove this site from the allowlist"
+            >
+                Remove from Allowlist
+            </button>
+
+        </section>
+
+        <section class="allowlist">
+
+            <div class="allowlist-header">
+                Allowed Sites
+            </div>
+
+            <p class="allowlist-description">
+                Sites you allow here won't be blocked by LiteBlock.
+            </p>
+
+            <div id="allowlistDomains" class="allowlist-domains">
+                <p class="benchmark-empty">
+                    Loading allowed sites...
+                </p>
+            </div>
+
+            <button
+                id="allowlistToggleButton"
+                class="allowlist-toggle"
+                type="button"
+                hidden
+            >
+                See all
+            </button>
+
+        </section>
+
+        <section class="statistics">
+
+            <div class="statistics-header">
+                Blocking Statistics
+            </div>
+
+            <div class="stat-row">
+                <span>Ads blocked</span>
+                <strong id="adsBlocked">0</strong>
+            </div>
+
+            <div class="stat-row">
+                <span>Trackers blocked</span>
+                <strong id="trackersBlocked">0</strong>
+            </div>
+
+            <div class="stat-row">
+                <span>Video ads blocked</span>
+                <strong id="videoAdsBlocked">0</strong>
+            </div>
+
+            <div class="stat-row total">
+                <span>Total blocked</span>
+                <strong id="totalBlocked">0</strong>
+            </div>
+
+            <div class="stat-row">
+                <span>Installed rules</span>
+                <strong id="ruleCount">0</strong>
+            </div>
+
+        </section>
+
+        <section class="rule-packs">
+
+            <div class="rule-packs-header">
+                Rule Packs
+            </div>
+
+            <div id="rulePacks">
+                <p class="benchmark-empty">
+                    Loading rule packs...
+                </p>
+            </div>
+
+        </section>
+
+        <section class="rule-packs">
+
+            <div class="rule-packs-header">
+                Rule Coverage
+            </div>
+
+            <div id="ruleCoverage">
+                <p class="benchmark-empty">
+                    Loading rule coverage...
+                </p>
+            </div>
+
+        </section>
+
+        <section class="performance">
+
+            <div class="performance-header">
+                Performance
+            </div>
+
+            <div class="performance-card">
+
+                <div class="performance-row">
+                    <span class="performance-label">
+                        Active rules
+                    </span>
+
+                    <strong
+                        id="performanceRules"
+                        class="performance-value"
+                    >
+                        —
+                    </strong>
+                </div>
+
+                <div class="performance-row">
+                    <span class="performance-label">
+                        JS heap used
+                    </span>
+
+                    <strong
+                        id="memoryUsed"
+                        class="performance-value"
+                    >
+                        —
+                    </strong>
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="benchmark">
+
+            <div class="benchmark-header">
+                Performance Benchmark
+            </div>
+
+            <div class="performance-card">
+
+                <p class="benchmark-description">
+                    Run controlled measurements for LiteBlock configurations.
+                </p>
+
+                <button id="baselineBenchmarkButton" type="button">
+                    Run Baseline
+                </button>
+
+                <button id="fullBenchmarkButton" type="button">
+                    Run Full Protection
+                </button>
+
+                <button id="reducedBenchmarkButton" type="button">
+                    Run Reduced Protection
+                </button>
+
+                <button id="compareBenchmarkButton" type="button">
+                    Compare Results
+                </button>
+
+                <button id="clearBenchmarkButton" type="button">
+                    Clear Benchmark History
+                </button>
+
+            </div>
+
+        </section>
+
+        <section class="benchmark-report performance-report">
+
+            <div class="benchmark-header">
+                Performance Report
+            </div>
+
+            <div id="benchmarkReport">
+
+                <p class="benchmark-empty">
+                    Run the three benchmark configurations
+                    to generate a performance report.
+                </p>
+
+            </div>
+
+            <div class="performance-note">
+                Browser CPU and memory measurements are
+                evaluated separately using Edge Browser
+                Task Manager.
+            </div>
+
+        </section>
+
+        <section class="benchmark-history">
+
+            <div class="benchmark-header">
+                Benchmark History
+            </div>
+
+            <div id="benchmarkResults">
+
+                <p class="benchmark-empty">
+                    No benchmark results yet.
+                </p>
+
+            </div>
+
+        </section>
+
+        <p id="message" class="message" aria-live="polite"></p>
+
+    </main>
+
+    <script type="module" src="./popup.ts"></script>
+
+</body>
+</html>

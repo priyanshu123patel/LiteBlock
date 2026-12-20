@@ -1,0 +1,8 @@
+/nod_modules/
+/dist/
+/*.log
+/.vscode/
+.vite.config.js
+.tsconfig.json
+.package.json
+.package-lock.json
